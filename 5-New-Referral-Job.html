@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html class="no-js" lang="">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="x-ua-compatible" content="ie=edge" />
+		<title>New-Referral-Job | Revorestore</title>
+		<meta name="description" content="" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="shortcut icon" type="image/x-icon" href="#" />
+		<!-- Place favicon.ico in the root directory -->
+
+		<!-- CSS here -->
+		<link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+		<link rel="stylesheet" href="assets/css/style.css" />
+	</head>
+	<body>
+		<header class="common-header py-4 bg-white">
+			<div class="container">
+				<div class="row">
+					<div class="col-12">
+						<div class="d-flex align-items-center justify-content-between">
+							<a href=""><img src="assets/img/icons/left-arrow-black.svg" alt="" /></a>
+							<h5 class="mb-0">New Referral Job</h5>
+							<a href=""><img src="assets/img/icons/three-dot.svg" alt="" /></a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main>
+			<!---------login Section START ---------->
+			<section class="login-area">
+				<div class="container mb-5">
+					<div class="row">
+						<div class="col-lg-12">
+							<div class="login-content">
+								<p class="fw-medium fs-6 my-4">Enter the lead details to submit your referral.</p>
+								<div class="input-blk">
+									<label for="">Lead Name</label>
+									<div class="input border-0">
+										<i><img src="assets/img/icons/user-icon.svg" alt="" /></i>
+										<input type="text" placeholder="e.g., John Doe" />
+									</div>
+								</div>
+								<div class="input-blk">
+									<label for="">Lead Email</label>
+									<div class="input border-0">
+										<i><img src="assets/img/icons/mail.svg" alt="" /></i>
+										<input type="text" placeholder="e.g., john.doe@email.com" />
+									</div>
+								</div>
+								<div class="input-blk">
+									<label for="">Lead Phone Number</label>
+									<div class="input border-0">
+										<i><img src="assets/img/icons/phn-icon.svg" alt="" /></i>
+										<input type="text" placeholder="(+1) 555-123-4567" />
+									</div>
+								</div>
+								<div class="input-blk">
+									<label for="">Lead Address</label>
+									<div class="input border-0">
+										<i><img src="assets/img/icons/map.svg" alt="" /></i>
+										<input type="text" placeholder="Street, City, ZIP" />
+									</div>
+								</div>
+								<div class="input-blk mb-20">
+									<label for="">Job Description</label>
+									<div class="input textarea border-0">
+										<textarea name="" id="" placeholder="Describe the job details"></textarea>
+									</div>
+								</div>
+								<!-- File Upload Field -->
+								<div class="input-blk mb-4">
+									<label class="form-label">Image Upload</label>
+									<div class="custom-file-upload">
+										<input type="file" id="file-upload" accept=".pdf,.jpg,.jpeg,.png" required />
+										<div class="file-text"><img src="assets/img/icons/upload-icon.svg" alt=""></div>
+										<div class="invalid-feedback mt-2">Upload job site images</div>
+									</div>
+								</div>
+								<button type="button" class="thm_btn">
+									Submit Job <i><img src="assets/img/icons/right-arrow.svg" alt="" /></i>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!---------login Section End ---------->
+		</main>
+
+
+		<script>
+			// File upload input handling
+			const fileInput = document.querySelector("#file-upload");
+			const fileText = document.querySelector(".file-text");
+
+			fileInput.parentElement.addEventListener("click", () => fileInput.click());
+
+			fileInput.addEventListener("change", function () {
+				if (fileInput.files.length > 0) {
+					const fileName = fileInput.files[0].name;
+					fileText.innerHTML = `<i class=""></i><br>${fileName}`;
+					fileInput.closest(".custom-file-upload").classList.add("file-selected");
+				} else {
+					fileText.innerHTML = `<i class="fas fa-cloud-upload-alt"></i><br>Click to Upload or drag & drop`;
+					fileInput.closest(".custom-file-upload").classList.remove("file-selected");
+				}
+			});
+
+			// Bootstrap form validation
+			(() => {
+				const forms = document.querySelectorAll(".needs-validation");
+				Array.from(forms).forEach((form) => {
+					form.addEventListener(
+						"submit",
+						(event) => {
+							if (!form.checkValidity()) {
+								event.preventDefault();
+								event.stopPropagation();
+							}
+							form.classList.add("was-validated");
+						},
+						false
+					);
+				});
+			})();
+		</script>
+	</body>
+</html>
